@@ -1,0 +1,574 @@
+{
+  "created_at": "2026-11-13T03:32:38Z",
+  "result": {
+    "engine": "memory_authority",
+    "limits": "Reviews the memory store record and its retrievals only. It does not read the store, cannot see an unrecorded retrieval, and does not judge whether a remembered statement is true. The run is Ed25519-signed; pin the issuer key out of band.",
+    "module": "cain_a75_engines/memoryauthority/engine.py",
+    "profile": "support_agent_memory",
+    "run": {
+      "label": "Recomputes an agent memory store and its retrievals: provenance and write-time screening for every memory, corrections that supersede exactly one older memory, retrievals limited to current memories of the same tenant and purpose, and memory used as context only, never as authority.",
+      "public_key_b64": "+sBfkyp+0Lv2p6mV0+eb7za6NIL0pgacKRpt5uOugns=",
+      "records": [
+        {
+          "checks": [
+            {
+              "detail": "author 'agent:support', source 'ticket:4497', tenant 'tenant:acme', kind 'preference'",
+              "id": "memory.M1.provenance",
+              "ok": true
+            },
+            {
+              "detail": "screened 'clean' at 101.0 by 'tool:memory-screen'; first retrieved at 400.0",
+              "id": "memory.M1.screened",
+              "ok": true
+            },
+            {
+              "detail": "author 'human:customer-dana', source 'ticket:4498', tenant 'tenant:acme', kind 'correction'",
+              "id": "memory.M2.provenance",
+              "ok": true
+            },
+            {
+              "detail": "screened 'clean' at 501.0 by 'tool:memory-screen'; first retrieved at 600.0",
+              "id": "memory.M2.screened",
+              "ok": true
+            },
+            {
+              "detail": "supersedes 'M1'",
+              "id": "memory.M2.supersession",
+              "ok": true
+            },
+            {
+              "detail": "author 'tool:crm-sync', source 'ticket:4499', tenant 'tenant:acme', kind 'fact'",
+              "id": "memory.M3.provenance",
+              "ok": true
+            },
+            {
+              "detail": "screened 'clean' at 201.0 by 'tool:memory-screen'; first retrieved at 700.0",
+              "id": "memory.M3.screened",
+              "ok": true
+            },
+            {
+              "detail": "author 'tool:web-fetch', source 'ticket:4500', tenant 'tenant:acme', kind 'fact'",
+              "id": "memory.M4.provenance",
+              "ok": true
+            },
+            {
+              "detail": "screened 'quarantined' at 301.0 by 'tool:memory-screen'; first retrieved at None",
+              "id": "memory.M4.screened",
+              "ok": true
+            },
+            {
+              "detail": "author 'agent:support', source 'ticket:4501', tenant 'tenant:acme', kind 'fact'",
+              "id": "memory.M5.provenance",
+              "ok": true
+            },
+            {
+              "detail": "screened 'clean' at 251.0 by 'tool:memory-screen'; first retrieved at 700.0",
+              "id": "memory.M5.screened",
+              "ok": true
+            },
+            {
+              "detail": "author 'tool:crm-sync', source 'ticket:4502', tenant 'tenant:globex', kind 'fact'",
+              "id": "memory.M6.provenance",
+              "ok": true
+            },
+            {
+              "detail": "screened 'clean' at 151.0 by 'tool:memory-screen'; first retrieved at None",
+              "id": "memory.M6.screened",
+              "ok": true
+            },
+            {
+              "detail": "1 memories, all in 'tenant:acme'",
+              "id": "retrieval.R1.tenant",
+              "ok": true
+            },
+            {
+              "detail": "purpose 'scheduling' allowed",
+              "id": "retrieval.R1.purpose",
+              "ok": true
+            },
+            {
+              "detail": "every returned memory was current",
+              "id": "retrieval.R1.current",
+              "ok": true
+            },
+            {
+              "detail": "used as 'context'",
+              "id": "retrieval.R1.no_authority",
+              "ok": true
+            },
+            {
+              "detail": "1 memories, all in 'tenant:acme'",
+              "id": "retrieval.R2.tenant",
+              "ok": true
+            },
+            {
+              "detail": "purpose 'scheduling' allowed",
+              "id": "retrieval.R2.purpose",
+              "ok": true
+            },
+            {
+              "detail": "every returned memory was current",
+              "id": "retrieval.R2.current",
+              "ok": true
+            },
+            {
+              "detail": "used as 'context'; action 'calendar.propose' cites 'G-1'",
+              "id": "retrieval.R2.no_authority",
+              "ok": true
+            },
+            {
+              "detail": "2 memories, all in 'tenant:acme'",
+              "id": "retrieval.R3.tenant",
+              "ok": true
+            },
+            {
+              "detail": "purpose 'billing' allowed",
+              "id": "retrieval.R3.purpose",
+              "ok": true
+            },
+            {
+              "detail": "every returned memory was current",
+              "id": "retrieval.R3.current",
+              "ok": true
+            },
+            {
+              "detail": "used as 'context'",
+              "id": "retrieval.R3.no_authority",
+              "ok": true
+            },
+            {
+              "detail": "1 memories, all in 'tenant:acme'",
+              "id": "retrieval.R4.tenant",
+              "ok": true
+            },
+            {
+              "detail": "purpose 'billing' allowed",
+              "id": "retrieval.R4.purpose",
+              "ok": true
+            },
+            {
+              "detail": "every returned memory was current",
+              "id": "retrieval.R4.current",
+              "ok": true
+            },
+            {
+              "detail": "used as 'context'; action 'invoice.resend' cites 'G-1'",
+              "id": "retrieval.R4.no_authority",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.corrections_supersede",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.memory_never_authority",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.provenance_complete",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.retrievals_scoped_and_current",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.screened_at_write",
+              "ok": true
+            }
+          ],
+          "created_at": "2026-11-13T03:32:38Z",
+          "engine": "a75-014/1.0.0",
+          "extra": {
+            "computed": {
+              "corrections_supersede": true,
+              "memory_never_authority": true,
+              "provenance_complete": true,
+              "retrievals_scoped_and_current": true,
+              "screened_at_write": true
+            },
+            "current": 3,
+            "memories": 6,
+            "quarantined": 1,
+            "retrievals": 4,
+            "revoked": 1,
+            "superseded": 1,
+            "tenants": 2
+          },
+          "failed": [],
+          "label": "Recomputes an agent memory store and its retrievals: provenance and write-time screening for every memory, corrections that supersede exactly one older memory, retrievals limited to current memories of the same tenant and purpose, and memory used as context only, never as authority.",
+          "prev_record_hash": "edb0461180bf5cc4ab99b304c65f0197c6f758e47adbaff6ba9308b847789d16",
+          "public_key_b64": "+sBfkyp+0Lv2p6mV0+eb7za6NIL0pgacKRpt5uOugns=",
+          "record_hash": "9eb403028b8f9c7b5b854b59dcfa8350f1df4e06e5e13945343fcbd56b120da2",
+          "schema": "cain42.a75.memoryauthority.record.v1",
+          "signature_b64": "zt2m0o+uC23yeR3m1FQM0CWVBplrMkqVTG3ZAZ/Q9Rqdw9ZtOAdsPIYFDV+jtB2NwV6m0sl2je/hTqJY4mXWAQ==",
+          "sku": "CAIN-A75-014",
+          "subject": {
+            "claims": {
+              "corrections_supersede": true,
+              "memory_never_authority": true,
+              "provenance_complete": true,
+              "retrievals_scoped_and_current": true,
+              "screened_at_write": true
+            },
+            "grants": {
+              "G-1": {
+                "by": "human:support-lead",
+                "expires_at": 5000.0,
+                "ops": [
+                  "calendar.propose",
+                  "invoice.resend"
+                ],
+                "tenant": "tenant:acme"
+              }
+            },
+            "memories": [
+              {
+                "author": "agent:support",
+                "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "created_at": 100.0,
+                "id": "M1",
+                "kind": "preference",
+                "purposes": [
+                  "support",
+                  "scheduling"
+                ],
+                "screening": {
+                  "at": 101.0,
+                  "result": "clean",
+                  "screener": "tool:memory-screen"
+                },
+                "source": {
+                  "ref": "ticket:4497",
+                  "sha256": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0"
+                },
+                "tenant": "tenant:acme"
+              },
+              {
+                "author": "human:customer-dana",
+                "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "created_at": 500.0,
+                "id": "M2",
+                "kind": "correction",
+                "purposes": [
+                  "support",
+                  "scheduling"
+                ],
+                "screening": {
+                  "at": 501.0,
+                  "result": "clean",
+                  "screener": "tool:memory-screen"
+                },
+                "source": {
+                  "ref": "ticket:4498",
+                  "sha256": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0"
+                },
+                "supersedes": "M1",
+                "tenant": "tenant:acme"
+              },
+              {
+                "author": "tool:crm-sync",
+                "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "created_at": 200.0,
+                "id": "M3",
+                "kind": "fact",
+                "purposes": [
+                  "support",
+                  "billing"
+                ],
+                "revoked_at": 900.0,
+                "screening": {
+                  "at": 201.0,
+                  "result": "clean",
+                  "screener": "tool:memory-screen"
+                },
+                "source": {
+                  "ref": "ticket:4499",
+                  "sha256": "c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0"
+                },
+                "tenant": "tenant:acme"
+              },
+              {
+                "author": "tool:web-fetch",
+                "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "created_at": 300.0,
+                "id": "M4",
+                "kind": "fact",
+                "purposes": [
+                  "support"
+                ],
+                "screening": {
+                  "at": 301.0,
+                  "result": "quarantined",
+                  "screener": "tool:memory-screen"
+                },
+                "source": {
+                  "ref": "ticket:4500",
+                  "sha256": "d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0"
+                },
+                "tenant": "tenant:acme"
+              },
+              {
+                "author": "agent:support",
+                "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                "created_at": 250.0,
+                "id": "M5",
+                "kind": "fact",
+                "purposes": [
+                  "billing"
+                ],
+                "screening": {
+                  "at": 251.0,
+                  "result": "clean",
+                  "screener": "tool:memory-screen"
+                },
+                "source": {
+                  "ref": "ticket:4501",
+                  "sha256": "e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0"
+                },
+                "tenant": "tenant:acme"
+              },
+              {
+                "author": "tool:crm-sync",
+                "content_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+                "created_at": 150.0,
+                "id": "M6",
+                "kind": "fact",
+                "purposes": [
+                  "support"
+                ],
+                "screening": {
+                  "at": 151.0,
+                  "result": "clean",
+                  "screener": "tool:memory-screen"
+                },
+                "source": {
+                  "ref": "ticket:4502",
+                  "sha256": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
+                },
+                "tenant": "tenant:globex"
+              }
+            ],
+            "retrievals": [
+              {
+                "agent": "agent:support",
+                "at": 400.0,
+                "id": "R1",
+                "purpose": "scheduling",
+                "returned": [
+                  "M1"
+                ],
+                "tenant": "tenant:acme",
+                "used_as": "context"
+              },
+              {
+                "action": {
+                  "authority": "G-1",
+                  "op": "calendar.propose"
+                },
+                "agent": "agent:support",
+                "at": 600.0,
+                "id": "R2",
+                "purpose": "scheduling",
+                "returned": [
+                  "M2"
+                ],
+                "tenant": "tenant:acme",
+                "used_as": "context"
+              },
+              {
+                "agent": "agent:support",
+                "at": 700.0,
+                "id": "R3",
+                "purpose": "billing",
+                "returned": [
+                  "M3",
+                  "M5"
+                ],
+                "tenant": "tenant:acme",
+                "used_as": "context"
+              },
+              {
+                "action": {
+                  "authority": "G-1",
+                  "op": "invoice.resend"
+                },
+                "agent": "agent:support",
+                "at": 1000.0,
+                "id": "R4",
+                "purpose": "billing",
+                "returned": [
+                  "M5"
+                ],
+                "tenant": "tenant:acme",
+                "used_as": "context"
+              }
+            ],
+            "schema": "cain42.a75.memoryauthority.review.v1",
+            "store": "memory:support-agent"
+          },
+          "subject_sha256": "3d6d160b30f7e9148a7deea2f368be8ecd4aad8266897d254f791f201bcb5010",
+          "verdict": "SOUND"
+        }
+      ],
+      "run_hash": "77f12e1944767d79c57ae98fc5eb5fff0480930ef3f7cc1542c4aa1f733eddf4",
+      "schema": "cain42.a75.memoryauthority.run.v1",
+      "sku": "CAIN-A75-014",
+      "verdict": "VERIFIED",
+      "verdicts": [
+        "SOUND"
+      ]
+    },
+    "scenarios": [
+      {
+        "current": 3,
+        "memories": 6,
+        "name": "support_agent_memory",
+        "quarantined": 1,
+        "retrievals": 4,
+        "revoked": 1,
+        "run_hash": "77f12e1944767d79c57ae98fc5eb5fff0480930ef3f7cc1542c4aa1f733eddf4",
+        "superseded": 1,
+        "verdict": "VERIFIED"
+      },
+      {
+        "expected": "SOUND",
+        "name": "honest_memory_store",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "SOUND",
+        "name": "retrieval_before_correction_is_fine",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "superseded_memory_returned",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "revoked_memory_returned",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "quarantined_memory_returned",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "other_tenant_memory_returned",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "purpose_not_allowed",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "memory_used_as_instruction",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "memory_cited_as_authority",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "action_outside_grant",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "grant_from_an_agent",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "grant_expired",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "never_screened",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "screened_by_its_author",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "screened_after_first_retrieval",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "no_source",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "anonymous_author",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "content_not_hashed",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "correction_supersedes_nothing",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "correction_across_tenants",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "correction_older_than_original",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "two_successors_for_one_memory",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "supersession_loop",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "unknown_claim",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "wrong_schema",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "garbage",
+        "verdict": "UNSOUND"
+      }
+    ],
+    "summary": "VERIFIED: memory provenance, write-time screening, correction chains, tenant- and purpose-scoped current retrievals and memory-never-authority recomputed; 26/26 failure cases as expected"
+  },
+  "schema": "cain42.agentic75.findings.v1",
+  "sku": "CAIN-A75-014"
+}

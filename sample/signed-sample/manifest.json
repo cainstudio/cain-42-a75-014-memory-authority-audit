@@ -1,0 +1,11 @@
+{
+  "files": {
+    "public_key.txt": "0d309b146dbd8465a9e3ba203f5f2226c27bb2d1e9ad928511473f979f88c6b2",
+    "report.md": "6bb0a643224e7f3e3c8f3dea66d27a3207db6306a9d2273ada0529f974fe21ed",
+    "run.json": "850496718f5ca42ca244103a101588fd60699298811fa603b843a51bca50b688",
+    "verify_offline.py": "2be2c4ecd5322f1bc45b43730bb093d509aaab1830d7bf07516ae2c4005b7d13"
+  },
+  "schema": "cain42.a75.memoryauthority.bundle.v1",
+  "sku": "CAIN-A75-014",
+  "verify": "python3 verify_offline.py run.json --pinned-key +sBfkyp+0Lv2p6mV0+eb7za6NIL0pgacKRpt5uOugns="
+}
